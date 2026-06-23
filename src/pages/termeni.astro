@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { clientConfig } from "../config/client";
+---
+
+<BaseLayout
+  title="Termeni si conditii"
+  description="Termeni si conditii de utilizare a site-ului {businessName}."
+  noIndex={true}
+>
+  <section class="section">
+    <div class="container" style="max-width: 800px;">
+      <div style="background: #fff3cd; border: 1px solid #ffc107; border-radius: var(--radius-md); padding: var(--space-md); margin-bottom: var(--space-xl);">
+        <strong>ATENTIE:</strong> Aceasta pagina este un template generic. Trebuie revizuita
+        de un avocat / consultant GDPR cand clientul are firma inregistrata.
+      </div>
+
+      <h1>Termeni si conditii</h1>
+      <div class="accent-line" style="margin-inline: 0;"></div>
+
+      <p style="color: var(--color-text-muted);">Ultima actualizare: {new Date().toLocaleDateString("ro-RO")}</p>
+
+      <h2>1. Acceptarea termenilor</h2>
+      <p>
+        Prin accesarea si utilizarea acestui site web, accepti acesti termeni si conditii
+        in totalitate. Daca nu esti de acord cu oricare dintre acesti termeni, nu utiliza
+        acest site.
+      </p>
+
+      <h2>2. Proprietatea intelectuala</h2>
+      <p>
+        Continutul acestui site (texte, imagini, logo-uri, design) apartine {clientConfig.business.name}
+        si este protejat de legile dreptului de autor. Reproducerea fara acord scris este interzisa.
+      </p>
+
+      <h2>3. Informatiile de pe site</h2>
+      <p>
+        Ne straduim sa mentinam informatiile de pe site actualizate, insa preturile si
+        disponibilitatea produselor pot varia. Pentru informatii exacte si actualizate,
+        va rugam sa ne contactati direct pentru cele mai recente informatii.
+      </p>
+
+      <h2>4. Limitarea raspunderii</h2>
+      <p>
+        {clientConfig.business.name} nu poate fi facuta raspunzatoare pentru eventualele
+        inexactitati din continutul site-ului sau pentru intreruperile temporare de functionare.
+      </p>
+
+      <h2>5. Legislatia aplicabila</h2>
+      <p>
+        Acesti termeni sunt guvernati de legislatia romana. Orice dispute vor fi solutionate
+        de instantele judecatoresti competente din Romania.
+      </p>
+
+      <h2>6. Contact</h2>
+      <p>
+        Pentru orice intrebari legate de acesti termeni:<br />
+        {clientConfig.business.name}<br />
+        {clientConfig.contact.address}
+      </p>
+    </div>
+  </section>
+</BaseLayout>

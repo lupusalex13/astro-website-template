@@ -1,0 +1,75 @@
+---
+import LocationMap from "./LocationMap.astro";
+import { clientConfig } from "../config/client";
+
+interface Props {
+  title?: string;
+  background?: string;
+}
+
+const { title = "Găsește-ne", background = "var(--color-surface)" } = Astro.props;
+---
+
+<section class="section" aria-labelledby="find-us-heading" style={`background-color: ${background};`}>
+  <div class="container">
+    <div class="section-heading">
+      <h2 id="find-us-heading">{title}</h2>
+      <div class="accent-line"></div>
+    </div>
+    <div class="find-us-grid">
+      <div class="find-us-info">
+        <address style="font-style: normal; margin-bottom: var(--space-md);">
+          <p><strong>{clientConfig.contact.address}</strong></p>
+        </address>
+        <div class="find-us-schedule">
+          {clientConfig.schedule.map((s) => (
+            <div class="schedule-row">
+              <span style="font-weight: 500;">{s.days}</span>
+              <span style="color: var(--color-accent); font-weight: 600;">{s.hours}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="find-us-map">
+        <LocationMap stretch={true} heightMobile={220} minHeight={300} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .find-us-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  @media (min-width: 768px) {
+    .find-us-grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+    }
+  }
+
+  .find-us-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .find-us-schedule {
+    max-width: 400px;
+  }
+
+  .schedule-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-xs) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .find-us-map {
+    height: 100%;
+    min-height: 280px;
+  }
+</style>

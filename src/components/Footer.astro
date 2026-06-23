@@ -1,0 +1,92 @@
+---
+import { clientConfig } from "../config/client";
+import SocialLinks from "./SocialLinks.astro";
+
+const currentYear = new Date().getFullYear();
+
+const quickLinks = [
+  { href: "/", label: "Acasa" },
+  { href: "/despre", label: "Despre noi" },
+  { href: "/contact", label: "Contact" },
+];
+
+const legalLinks = [
+  { href: "/politica-confidentialitate", label: "Politica de confidentialitate" },
+  { href: "/politica-cookies", label: "Politica cookies" },
+  { href: "/termeni", label: "Termeni si conditii" },
+];
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <!-- Coloana 1: Logo + Contact + Program -->
+      <div>
+        <a href="/" aria-label={clientConfig.business.name}>
+          <img
+            src="/images/logo.png"
+            alt={clientConfig.business.name}
+            height="48"
+            width="auto"
+            style="margin-bottom: var(--space-sm);"
+          />
+        </a>
+        <p style="color: rgba(255,255,255,0.65); font-size: var(--text-sm); margin-bottom: var(--space-md);">
+          {clientConfig.business.tagline}
+        </p>
+        <address style="font-style: normal; font-size: var(--text-sm); color: rgba(255,255,255,0.65);">
+          <p style="margin-bottom: var(--space-xs);">{clientConfig.contact.address}</p>
+          <p>
+            <a href={`tel:+4${clientConfig.contact.phone.replace(/\s/g, "")}`} class="footer__link" style="font-weight:600;">
+              {clientConfig.contact.phone}
+            </a>
+          </p>
+        </address>
+        {clientConfig.schedule.length > 0 && clientConfig.schedule[0].days !== "TODO" && (
+          <div style="margin-top: var(--space-md);">
+            <p style="font-weight: 600; font-size: var(--text-sm); color: var(--color-accent); margin-bottom: var(--space-xs);">
+              Program:
+            </p>
+            {clientConfig.schedule.map((s) => (
+              <p style="font-size: var(--text-sm); color: rgba(255,255,255,0.65);">
+                <span style="font-weight: 500;">{s.days}:</span> {s.hours}
+              </p>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <!-- Coloana 2: Linkuri rapide -->
+      <div>
+        <h3 class="footer__heading">Linkuri rapide</h3>
+        <ul class="footer__links">
+          {quickLinks.map((link) => (
+            <li>
+              <a href={link.href} class="footer__link">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Coloana 3: Social -->
+      <div>
+        <h3 class="footer__heading">Urmareste-ne</h3>
+        <SocialLinks variant="footer" />
+      </div>
+    </div>
+
+    <!-- Bar de jos -->
+    <div class="footer__bar">
+      <span>
+        &copy; {currentYear} {clientConfig.business.name}. Toate drepturile rezervate.
+      </span>
+      <nav class="footer__legal-links" aria-label="Linkuri legale">
+        {legalLinks.map((link) => (
+          <a href={link.href} class="footer__link" style="font-size: var(--text-xs);">
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,141 @@
+---
+// Form submit via lib/crm.ts -> Formspree fallback
+// Milestone 3 va conecta JS-ul complet
+---
+
+<form class="contact-form" id="contact-form" novalidate>
+  <div class="form-group">
+    <label for="name" class="form-label">Nume *</label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      class="form-input"
+      required
+      autocomplete="name"
+      placeholder="Numele tau"
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="phone" class="form-label">Telefon *</label>
+    <input
+      type="tel"
+      id="phone"
+      name="phone"
+      class="form-input"
+      required
+      autocomplete="tel"
+      placeholder="07xx xxx xxx"
+      pattern="^(\+4|0)(7[0-9]{8}|[2-3][0-9]{8})$"
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="email" class="form-label">Email (optional)</label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      class="form-input"
+      autocomplete="email"
+      placeholder="adresa@exemplu.ro"
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="message" class="form-label">Mesaj *</label>
+    <textarea
+      id="message"
+      name="message"
+      class="form-textarea"
+      required
+      minlength="10"
+      placeholder="Scrie-ne un mesaj..."
+    ></textarea>
+  </div>
+
+  <div id="form-status" role="alert" aria-live="polite" style="display: none;">
+  </div>
+
+  <button type="submit" class="btn btn-primary" id="submit-btn">
+    Trimite mesajul
+  </button>
+</form>
+
+<script>
+  import { submitLead } from "../lib/crm";
+  import { trackContactFormSubmit } from "../lib/analytics";
+
+  const form = document.getElementById("contact-form") as HTMLFormElement;
+  const statusEl = document.getElementById("form-status") as HTMLDivElement;
+  const submitBtn = document.getElementById("submit-btn") as HTMLButtonElement;
+
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const name = (formData.get("name") as string).trim();
+      const phone = (formData.get("phone") as string).trim();
+      const email = (formData.get("email") as string).trim();
+      const message = (formData.get("message") as string).trim();
+
+      // Validare simpla client-side
+      if (!name || !phone || !message || message.length < 10) {
+        showStatus("error", "Te rugam sa completezi toate campurile obligatorii.");
+        return;
+      }
+
+      setLoading(true);
+      showStatus("", "");
+
+      const result = await submitLead({
+        name,
+        phone,
+        email: email || undefined,
+        message,
+        source: "contact-form",
+      });
+
+      if (result.ok) {
+        trackContactFormSubmit();
+        showStatus(
+          "success",
+          "Multumim! Te vom contacta in curand."
+        );
+        form.reset();
+      } else {
+        showStatus(
+          "error",
+          "A aparut o eroare. Te rugam sa ne contactezi telefonic."
+        );
+      }
+
+      setLoading(false);
+    });
+  }
+
+  function setLoading(loading: boolean) {
+    submitBtn.disabled = loading;
+    submitBtn.textContent = loading ? "Se trimite..." : "Trimite mesajul";
+  }
+
+  function showStatus(type: "success" | "error" | "", message: string) {
+    if (!message) {
+      statusEl.style.display = "none";
+      return;
+    }
+    statusEl.style.display = "block";
+    statusEl.style.padding = "var(--space-md)";
+    statusEl.style.borderRadius = "var(--radius-md)";
+    statusEl.style.marginBottom = "var(--space-md)";
+    statusEl.style.backgroundColor =
+      type === "success" ? "#e8f5e8" : "#fdecea";
+    statusEl.style.color =
+      type === "success"
+        ? "var(--color-success)"
+        : "var(--color-error)";
+    statusEl.textContent = message;
+  }
+</script>

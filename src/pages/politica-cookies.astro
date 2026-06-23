@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { clientConfig } from "../config/client";
+---
+
+<BaseLayout
+  title="Politica cookies"
+  description="Politica de cookies {businessName} - ce cookie-uri folosim si cum le poti gestiona."
+  noIndex={true}
+>
+  <section class="section">
+    <div class="container" style="max-width: 800px;">
+      <div style="background: #fff3cd; border: 1px solid #ffc107; border-radius: var(--radius-md); padding: var(--space-md); margin-bottom: var(--space-xl);">
+        <strong>ATENTIE:</strong> Aceasta pagina este un template generic. Trebuie revizuita
+        de un avocat / consultant GDPR cand clientul are firma inregistrata.
+      </div>
+
+      <h1>Politica de cookies</h1>
+      <div class="accent-line" style="margin-inline: 0;"></div>
+
+      <p style="color: var(--color-text-muted);">Ultima actualizare: {new Date().toLocaleDateString("ro-RO")}</p>
+
+      <h2>Ce sunt cookie-urile?</h2>
+      <p>
+        Cookie-urile sunt fisiere text de mici dimensiuni stocate in browserul tau
+        cand vizitezi un site web. Ele ajuta la memorarea preferintelor tale si la
+        imbunatatirea experientei de navigare.
+      </p>
+
+      <h2>Ce cookie-uri folosim</h2>
+
+      <h3>Cookie-uri necesare (mereu active)</h3>
+      <p>
+        Aceste cookie-uri sunt necesare pentru functionarea site-ului si nu pot fi dezactivate.
+      </p>
+      <ul style="margin-left: var(--space-lg); margin-bottom: var(--space-md);">
+        <li><strong>cookie_consent_v1</strong> — stocheaza preferintele tale de consimtamant cookies. Durata: permanent.</li>
+      </ul>
+
+      <h3>Cookie-uri de analytics (optionale)</h3>
+      <p>
+        Aceste cookie-uri ne ajuta sa intelegem cum folosesti site-ul, pentru a-l imbunatati.
+        {clientConfig.tracking.ga4MeasurementId
+          ? "Folosim Google Analytics 4 pentru analytics."
+          : "In prezent nu folosim cookie-uri de analytics. Aceasta sectiune va fi actualizata cand vor fi activate."}
+      </p>
+
+      <h3>Cookie-uri de marketing (optionale)</h3>
+      <p>
+        Aceste cookie-uri sunt folosite pentru publicitate personalizata pe platformele sociale.
+        {(clientConfig.tracking.metaPixelId || clientConfig.tracking.tiktokPixelId)
+          ? `Folosim: ${[clientConfig.tracking.metaPixelId ? "Meta Pixel" : null, clientConfig.tracking.tiktokPixelId ? "TikTok Pixel" : null].filter(Boolean).join(", ")}.`
+          : "In prezent nu folosim cookie-uri de marketing. Aceasta sectiune va fi actualizata cand vor fi activate pixelii de tracking."}
+      </p>
+
+      <h2>Cum iti gestionezi consimtamantul</h2>
+      <p>
+        La prima vizita pe site, vei vedea un banner de consimtamant cookies prin care
+        poti alege ce categorii de cookie-uri accepti. Poti modifica oricand preferintele
+        stergand datele din localStorage al browserului tau.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Pentru intrebari despre cookie-uri, contacteaza-ne la {clientConfig.contact.address}.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

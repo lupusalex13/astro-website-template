@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { clientConfig } from "../config/client";
+---
+
+<BaseLayout title="Acasa">
+  <section class="section">
+    <div class="container">
+      <h1>{clientConfig.business.name}</h1>
+      <p>{clientConfig.business.tagline}</p>
+      <p>TODO: continut home</p>
+    </div>
+  </section>
+</BaseLayout>

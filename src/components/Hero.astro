@@ -1,0 +1,64 @@
+---
+interface Props {
+  imageSrc?: string;
+  ctaText?: string;
+  ctaHref?: string;
+  ctaText2?: string;
+  ctaHref2?: string;
+}
+
+const {
+  imageSrc = "/images/hero/hero.jpg",
+  ctaText,
+  ctaHref,
+  ctaText2,
+  ctaHref2,
+} = Astro.props;
+---
+
+<section class="hero" aria-label="Hero">
+  <div
+    class="hero__bg"
+    style={`background-image: url('${imageSrc}');`}
+    aria-hidden="true"
+  ></div>
+
+  {(ctaText || ctaText2) && (
+    <div class="hero__buttons">
+      {ctaText && ctaHref && (
+        <a href={ctaHref} class="btn btn-primary">{ctaText}</a>
+      )}
+      {ctaText2 && ctaHref2 && (
+        <a href={ctaHref2} class="btn btn-secondary">{ctaText2}</a>
+      )}
+    </div>
+  )}
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    overflow: hidden;
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--color-primary);
+  }
+
+  .hero__buttons {
+    position: absolute;
+    left: 50%;
+    top: 85%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+    justify-content: center;
+    z-index: 2;
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { clientConfig } from "../config/client";
+---
+
+<BaseLayout
+  title="Politica de confidentialitate"
+  description="Politica de confidentialitate {businessName} - cum colectam si folosim datele tale personale."
+  noIndex={true}
+>
+  <section class="section">
+    <div class="container" style="max-width: 800px;">
+      <div style="background: #fff3cd; border: 1px solid #ffc107; border-radius: var(--radius-md); padding: var(--space-md); margin-bottom: var(--space-xl);">
+        <strong>ATENTIE:</strong> Aceasta pagina este un template generic. Trebuie revizuita
+        de un avocat / consultant GDPR cand clientul are firma inregistrata.
+      </div>
+
+      <h1>Politica de confidentialitate</h1>
+      <div class="accent-line" style="margin-inline: 0;"></div>
+
+      <p style="color: var(--color-text-muted);">Ultima actualizare: {new Date().toLocaleDateString("ro-RO")}</p>
+
+      <h2>1. Cine suntem</h2>
+      <p>
+        {clientConfig.business.name}, cu sediul la {clientConfig.contact.address},
+        este operatorul datelor cu caracter personal colectate prin intermediul
+        acestui site web.
+      </p>
+
+      <h2>2. Ce date colectam</h2>
+      <p>Colectam urmatoarele categorii de date:</p>
+      <ul style="margin-left: var(--space-lg); margin-bottom: var(--space-md);">
+        <li>Date de identificare: nume, prenume</li>
+        <li>Date de contact: adresa de email, numar de telefon</li>
+        <li>Continut mesaje: informatiile pe care ni le transmiti prin formularul de contact</li>
+        <li>Date tehnice: adresa IP, tip browser, pagini vizitate (doar cu consimtamantul tau)</li>
+      </ul>
+
+      <h2>3. De ce colectam aceste date</h2>
+      <p>Datele sunt colectate pentru urmatoarele scopuri:</p>
+      <ul style="margin-left: var(--space-lg); margin-bottom: var(--space-md);">
+        <li>Raspunderea la solicitarile tale de contact (baza legala: consimtamant)</li>
+        <li>Imbunatatirea experientei pe site (baza legala: interes legitim)</li>
+        <li>Marketing si publicitate, numai cu consimtamantul tau explicit</li>
+      </ul>
+
+      <h2>4. Drepturile tale</h2>
+      <p>Ai dreptul la: acces, rectificare, stergere, restrictionarea prelucrarii,
+      portabilitatea datelor si opozitie. Pentru exercitarea acestor drepturi,
+      contacteaza-ne la {clientConfig.contact.email !== "TODO_ALEX_FILL" ? clientConfig.contact.email : "[email contact]"}.</p>
+
+      <h2>5. Contact</h2>
+      <p>
+        Pentru orice intrebare legata de prelucrarea datelor personale, ne poti contacta la:<br />
+        {clientConfig.contact.address}
+      </p>
+    </div>
+  </section>
+</BaseLayout>

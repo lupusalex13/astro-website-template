@@ -1,0 +1,154 @@
+---
+import { clientConfig } from "../config/client";
+
+interface Props {
+  subtitle?: string;
+  title?: string;
+}
+
+const {
+  subtitle = "Contacteaza-ne direct",
+  title = "Suna acum",
+} = Astro.props;
+
+const phone = clientConfig.contact.phone;
+const phoneLink = `tel:+4${phone.replace(/\s/g, "")}`;
+---
+
+<div
+  id="call-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-title"
+  aria-hidden="true"
+  style="display:none; position:fixed; inset:0; z-index:400; align-items:center; justify-content:center;"
+>
+  <div
+    id="modal-overlay"
+    style="position:absolute; inset:0; background:rgba(0,0,0,0.75); cursor:pointer;"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    style="
+      position: relative;
+      background: var(--color-primary);
+      border: 1px solid rgba(201,169,97,0.3);
+      padding: var(--space-xl) var(--space-lg);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      max-width: 380px;
+      width: 90%;
+      margin: auto;
+    "
+    role="document"
+  >
+    <button
+      id="modal-close"
+      aria-label="Inchide"
+      style="
+        position: absolute;
+        top: var(--space-md);
+        right: var(--space-md);
+        background: none;
+        border: none;
+        color: rgba(255,255,255,0.5);
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+        padding: 4px 8px;
+        transition: color var(--transition-fast);
+      "
+    >&times;</button>
+
+    <p style="font-size: var(--text-sm); color: rgba(255,255,255,0.6); margin-bottom: var(--space-sm);">
+      {subtitle}
+    </p>
+    <h2
+      id="modal-title"
+      style="color: var(--color-accent); font-size: var(--text-2xl); margin-bottom: var(--space-sm);"
+    >
+      {title}
+    </h2>
+    
+      href={phoneLink}
+      id="modal-call-btn"
+      style="
+        display: block;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #ffffff;
+        text-decoration: none;
+        letter-spacing: 0.05em;
+        margin-bottom: var(--space-xl);
+        transition: color var(--transition-fast);
+      "
+    >
+      {phone}
+    </a>
+
+    
+      href={phoneLink}
+      id="modal-call-action"
+      class="btn btn-primary"
+      style="width: 100%; margin-bottom: var(--space-sm); justify-content: center;"
+    >
+      Suna acum
+    </a>
+    <button
+      id="modal-close-btn"
+      class="btn"
+      style="
+        width: 100%;
+        background: transparent;
+        color: rgba(255,255,255,0.6);
+        border: 1px solid rgba(255,255,255,0.2);
+        justify-content: center;
+      "
+    >
+      Inchide
+    </button>
+  </div>
+</div>
+
+<script>
+  import { trackEvent } from "../lib/pixels";
+
+  const modal = document.getElementById("call-modal") as HTMLElement;
+  const overlay = document.getElementById("modal-overlay");
+  const closeX = document.getElementById("modal-close");
+  const closeBtn = document.getElementById("modal-close-btn");
+  const callAction = document.getElementById("modal-call-action");
+
+  function openModal() {
+    modal.style.display = "flex";
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    trackEvent("call_modal_opened");
+    closeX?.focus();
+  }
+
+  function closeModal() {
+    modal.style.display = "none";
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  overlay?.addEventListener("click", closeModal);
+  closeX?.addEventListener("click", closeModal);
+  closeBtn?.addEventListener("click", closeModal);
+
+  callAction?.addEventListener("click", () => {
+    trackEvent("phone_call_initiated");
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.style.display === "flex") closeModal();
+  });
+
+  document.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest(".call-cta-btn")) {
+      openModal();
+    }
+  });
+</script>

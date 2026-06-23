@@ -1,0 +1,64 @@
+---
+import { clientConfig } from "../config/client";
+
+interface Props {
+  height?: number;
+  heightMobile?: number;
+  stretch?: boolean;
+  minHeight?: number;
+}
+
+const { height = 400, heightMobile = 280, stretch = false, minHeight = 300 } = Astro.props;
+const mapUrl = clientConfig.contact.mapsEmbedUrl;
+const businessName = clientConfig.business.name;
+---
+
+<div
+  class:list={["map-wrapper", { "map-wrapper--stretch": stretch }]}
+  style={stretch
+    ? `--map-h-mobile: ${heightMobile}px; --map-min-h: ${minHeight}px;`
+    : `--map-h: ${height}px; --map-h-mobile: ${heightMobile}px;`}
+>
+  <iframe
+    src={mapUrl}
+    width="100%"
+    style="border: 0; display: block; width: 100%;"
+    allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    title={`Locatie ${businessName} pe harta`}
+  ></iframe>
+</div>
+
+<style>
+  .map-wrapper {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .map-wrapper:not(.map-wrapper--stretch) iframe {
+    height: var(--map-h);
+  }
+
+  .map-wrapper--stretch {
+    height: 100%;
+  }
+
+  .map-wrapper--stretch iframe {
+    height: 100%;
+    min-height: var(--map-min-h, 300px);
+  }
+
+  @media (max-width: 767px) {
+    .map-wrapper:not(.map-wrapper--stretch) iframe,
+    .map-wrapper--stretch iframe {
+      height: var(--map-h-mobile);
+      min-height: unset;
+    }
+
+    .map-wrapper--stretch {
+      height: auto;
+    }
+  }
+</style>

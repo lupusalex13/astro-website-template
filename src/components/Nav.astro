@@ -1,0 +1,70 @@
+---
+import { clientConfig } from "../config/client";
+
+const links = [
+  { href: "/", label: "Acasa" },
+  { href: "/despre", label: "Despre" },
+  { href: "/contact", label: "Contact" },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<nav class="nav" aria-label="Navigare principala">
+  <div class="container nav__inner">
+    <a href="/" class="nav__logo" aria-label={clientConfig.business.name}>
+      <img src="/images/logo.png" alt={clientConfig.business.name} height="40" width="auto" />
+    </a>
+
+    <button
+      class="nav__hamburger"
+      aria-label="Deschide meniu"
+      aria-expanded="false"
+      aria-controls="nav-links"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <ul class="nav__links" id="nav-links" role="list">
+      {
+        links.map((link) => (
+          <li>
+            
+              href={link.href}
+              class="nav__link"
+              aria-current={currentPath === link.href ? "page" : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>
+
+<script>
+  const hamburger = document.querySelector(".nav__hamburger");
+  const navLinks = document.querySelector(".nav__links");
+
+  if (hamburger && navLinks) {
+    hamburger.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("nav__links--open");
+      hamburger.setAttribute("aria-expanded", String(isOpen));
+      hamburger.setAttribute(
+        "aria-label",
+        isOpen ? "Inchide meniu" : "Deschide meniu"
+      );
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("nav__links--open");
+        hamburger.setAttribute("aria-expanded", "false");
+        hamburger.setAttribute("aria-label", "Deschide meniu");
+      });
+    });
+  }
+</script>

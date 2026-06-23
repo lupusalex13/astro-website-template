@@ -1,0 +1,44 @@
+---
+// Bannerul apare daca nu exista consent in localStorage
+// Milestone 4 va adauga modalul de personalizare
+---
+
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Consimtamant cookies" style="display: none;">
+  <div class="cookie-banner__inner">
+    <div class="cookie-banner__text">
+      <strong>Folosim cookie-uri</strong> pentru a imbunatati experienta pe site.
+      Poti accepta toate cookie-urile sau sa alegi ce categorii accepti.
+      <a href="/politica-cookies" style="color: var(--color-accent);">Află mai multe</a>.
+    </div>
+    <div class="cookie-banner__actions">
+      <button class="btn btn-secondary" id="cookie-necessary" style="font-size: var(--text-sm);">
+        Doar necesare
+      </button>
+      <button class="btn btn-primary" id="cookie-accept-all" style="font-size: var(--text-sm);">
+        Accept toate
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { getConsent, setConsent } from "../lib/consent";
+
+  const banner = document.getElementById("cookie-banner");
+
+  if (banner) {
+    if (!getConsent()) {
+      banner.style.display = "block";
+    }
+
+    document.getElementById("cookie-accept-all")?.addEventListener("click", () => {
+      setConsent({ analytics: true, marketing: true });
+      banner.style.display = "none";
+    });
+
+    document.getElementById("cookie-necessary")?.addEventListener("click", () => {
+      setConsent({ analytics: false, marketing: false });
+      banner.style.display = "none";
+    });
+  }
+</script>
